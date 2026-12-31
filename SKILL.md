@@ -1,6 +1,6 @@
 ---
 name: podcast-video-editing
-description: Edit, revise, preview and export multi-camera podcast or interview videos in Adobe Premiere Pro. Use when the user wants an episode assembled (title, hook, main conversation, end slate), or asks for hook captions, key-point cards, music, sound effects, transitions, wall or reflection clean-up, a preview of changes, or a final export, even if they only say "edit this video", "fix this shot" or "export it".
+description: Edit, revise, preview and export multi-camera podcast or interview videos in Adobe Premiere Pro. Use when the user wants an episode assembled (title, hook, main conversation, end slate), or asks for hook captions, key-point cards, music, sound effects, transitions, wall or reflection clean-up, a preview of changes, or a final export, including short requests such as "fix this shot" or "export it" when the project is a podcast or interview. Not for other kinds of video.
 ---
 
 # Podcast video editing
@@ -9,13 +9,15 @@ Work like an assistant editor. The user owns the creative decisions and the came
 
 ## Rules that always apply
 
-1. **Preview first, export only on approval.** After any change, save the project, show a preview and stop. Export only when the user clearly says so ("export", "good to go"). A request for changes is not approval to export.
-2. **Leave a running render alone** unless the user asks you to stop it. If it started before the latest fix, say that its file is out of date.
+1. **Preview first, export only on approval.** After any change, save the project, show a preview and stop. Export only when the user clearly says so ("export", "good to go"). A request for a fix is not approval. One approval covers retries of the same export, but not a version with new changes.
+2. **Leave a running render alone** unless the user asks you to stop it. A file rendered before the latest fix must never become the final: name it and say not to use it.
 3. **Never edit the user's original sequence.** Duplicate it and name copies `<Episode> - Edit v1`, `v2`, `v3`. Keep earlier versions.
 4. **Keep the user's camera cuts** unless they ask for cut changes. When moving clips, move all cameras and audio together so sync holds.
 5. **Apply a fix everywhere it belongs.** "In all the main camera shots" means every one. List the matching clips, fix them all and report the count.
 6. **Be honest about your senses.** You can inspect frames and measure audio, but you cannot watch or listen as a viewer does. Say which moments need the user's eyes or ears.
-7. **Finish the job.** Make routine decisions yourself and report the result. Ask only when a choice is truly the user's or a step needs their hands.
+7. **Do the hands-on work yourself.** Use every tool you are permitted to use, make routine decisions, and deliver the finished result. Hand the user a step only when it needs their sign-in, their permission or a creative choice, and give all such steps at once.
+8. **Never force Premiere to quit** without the user's clear OK and a verified save. See the notes on restarting.
+9. **Keep working files in the project folder.** Patches, graphics sources and scripts needed for revisions must survive a restart, so do not leave them in temporary folders.
 
 ## Workflow
 
@@ -39,6 +41,8 @@ List order, part, source and length, then start. Default structure:
 Use the user's title wording exactly.
 
 ### 3. Apply the house style
+
+These are defaults, not fixed rules. The user's instructions for the episode come first. Treat every number here as a starting point to adjust.
 
 **Title**
 - Match the tone to the subject and audience before designing. A serious or professional topic needs a serious title: strong type, restrained motion, a visual idea drawn from the topic.
@@ -93,7 +97,7 @@ Put previews in `Previews/<version>/`. Finish by asking for changes or approval,
 2. Export at the sequence's own size and frame rate, using a high-bitrate H.264 preset unless told otherwise.
 3. When replacing a file, export under a temporary name, verify it, then swap it in. Never leave the user without a working file.
 4. Run `scripts/check_export.sh "<file>" <expected seconds>`. Growth stopping is not proof of completion: Premiere can make a second pass after the full length is written.
-5. Look at frames from the finished file covering each section and every changed area.
+5. Always inspect the finished file as well, because the script does not detect silence or picture faults. Look at frames from each section and every changed area, and measure audio levels across the video.
 6. Report path, length, size and what still needs watching or listening.
 
 ## Reporting style

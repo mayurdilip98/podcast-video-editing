@@ -29,4 +29,4 @@ Start a new Claude Code session, then ask for an edit or type `/podcast-video-ed
 - "Good to go. Export it and replace the old file."
 
 ## Make it yours
-Edit the house style section in `SKILL.md` to change the default structure, captions, cards, music and sound levels.
+The house style reflects one editor's taste. Edit that section in `SKILL.md` to change the default structure, captions, cards, music and sound levels. All numbers are starting points.
